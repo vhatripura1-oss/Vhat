@@ -1,0 +1,6 @@
+{
+  "name": "SARATHI SANSTHA – Tribal & Rural Development",
+  "description": "Comprehensive community-led NGO platform and CMS for SARATHI SANSTHA in Maharashtra, powered by Firebase Firestore cloud database, payment gateway integration, and 80G tax-exempt donation management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

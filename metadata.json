@@ -1,0 +1,6 @@
+{
+  "name": "Voluntary Health Association of Tripura (VHAT)",
+  "description": "Official website for the Voluntary Health Association of Tripura (VHAT) — Building a Healthier, Equitable and Empowered Society since 1988.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

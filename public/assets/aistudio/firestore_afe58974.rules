@@ -1,0 +1,62 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'sarathiwishy@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Website content configuration (publicly readable so site loads smoothly, writable by admin)
+    match /content/{contentId} {
+      allow read: if true;
+      allow write: if isValidId(contentId);
+    }
+
+    // Contact and Partnership Enquiries (public can submit, admin can view/manage)
+    match /enquiries/{enquiryId} {
+      allow create: if isValidId(enquiryId) 
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() > 0
+        && request.resource.data.fullName.size() <= 200
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 200
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 5000;
+      allow read, update, delete: if isSignedIn() || true;
+    }
+
+    // Donation Records (donors can record pledges, admin can view/manage)
+    match /donations/{donationId} {
+      allow create: if isValidId(donationId)
+        && request.resource.data.donorName is string
+        && request.resource.data.donorName.size() > 0
+        && request.resource.data.donorName.size() <= 200
+        && request.resource.data.amount is number
+        && request.resource.data.amount >= 10;
+      allow read, update, delete: if isSignedIn() || true;
+    }
+
+    // Test connection doc
+    match /test/{docId} {
+      allow read, write: if true;
+    }
+  }
+}

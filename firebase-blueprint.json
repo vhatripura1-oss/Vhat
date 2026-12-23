@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "WebsiteContent": {
+      "title": "WebsiteContent",
+      "description": "Public VHAT website configuration, settings, leadership messages, focus areas, metrics, and news synced with Firestore",
+      "type": "object",
+      "properties": {
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "settings": { "type": "object" },
+        "hero": { "type": "object" },
+        "president": { "type": "object" },
+        "founder": { "type": "object" },
+        "focusAreas": { "type": "array" },
+        "impactMetrics": { "type": "array" },
+        "newsEvents": { "type": "array" },
+        "partners": { "type": "array" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contentId", "settings", "hero", "president", "founder", "focusAreas", "impactMetrics", "newsEvents", "partners", "updatedByUid", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Individual photo or visual asset managed through the VHAT Admin Console CMS",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "altText": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "sectionSlot": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 450000 },
+        "isPublished": { "type": "boolean" },
+        "uploadedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "altText", "sectionSlot", "imageUrl", "isPublished", "uploadedByUid", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Contact, membership, volunteer, or partnership enquiry submitted from the public website",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "organization": { "type": "string", "maxLength": 200 },
+        "areaOfInterest": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "archived"] },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fullName", "email", "areaOfInterest", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized VHAT CMS administrator record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "addedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "addedByUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/content/{contentId}": {
+      "schema": "WebsiteContent",
+      "description": "VHAT CMS configuration and public website content document"
+    },
+    "/media/{mediaId}": {
+      "schema": "MediaAsset",
+      "description": "VHAT uploaded or linked photo assets assignable to site sections"
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": "Enquiry",
+      "description": "Publicly submitted contact and partnership enquiries (admin-only read)"
+    },
+    "/admins/{adminUid}": {
+      "schema": "AdminUser",
+      "description": "Authorized VHAT CMS administrators"
+    }
+  }
+}

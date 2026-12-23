@@ -1,0 +1,246 @@
+{
+  "entities": {
+    "WebsiteSettings": {
+      "title": "WebsiteSettings",
+      "description": "General settings, contact details, logo, and bank configuration for SARATHI SANSTHA",
+      "type": "object",
+      "properties": {
+        "orgName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactPhone1": { "type": "string" },
+        "contactPhone2": { "type": "string" },
+        "registeredAddress": { "type": "string" },
+        "registrationText": { "type": "string" },
+        "taxExemptionText": { "type": "string" },
+        "panNumber": { "type": "string" },
+        "bankName": { "type": "string" },
+        "accountName": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "ifscCode": { "type": "string" },
+        "upiId": { "type": "string" },
+        "upiQrImageUrl": { "type": "string" },
+        "paymentGatewayUrl": { "type": "string" },
+        "paymentGatewayName": { "type": "string" },
+        "facebookUrl": { "type": "string" },
+        "linkedinUrl": { "type": "string" },
+        "instagramUrl": { "type": "string" },
+        "youtubeUrl": { "type": "string" }
+      }
+    },
+    "HeroSection": {
+      "title": "HeroSection",
+      "description": "Homepage hero banner, headlines, and main background photo",
+      "type": "object",
+      "properties": {
+        "heading": { "type": "string" },
+        "subheading": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "primaryCtaText": { "type": "string" },
+        "primaryCtaLink": { "type": "string" }
+      }
+    },
+    "LeadershipProfile": {
+      "title": "LeadershipProfile",
+      "description": "Portrait photograph and profile metadata for Founder and Secretary",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "designation": { "type": "string" },
+        "education": { "type": "string" },
+        "profileText": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      }
+    },
+    "AuditReport": {
+      "title": "AuditReport",
+      "description": "Annual statutory audit report document metadata and PDF/image URL",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "financialYear": { "type": "string" },
+        "title": { "type": "string" },
+        "auditorName": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileSize": { "type": "string" },
+        "publishedDate": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "PartnerLogo": {
+      "title": "PartnerLogo",
+      "description": "Civil society, foundation, and CSR partner organization logo entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "partnerType": { "type": "string" },
+        "category": { "type": "string" },
+        "websiteUrl": { "type": "string" },
+        "displayOrder": { "type": "number" }
+      }
+    },
+    "ImpactMetric": {
+      "title": "ImpactMetric",
+      "description": "Creating Sustainable Change public statistic counter",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "numericValue": { "type": "number" },
+        "prefix": { "type": "string" },
+        "suffix": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string" },
+        "displayOrder": { "type": "number" },
+        "isActive": { "type": "boolean" }
+      }
+    },
+    "PressClipping": {
+      "title": "PressClipping",
+      "description": "Newspaper press cutting and media coverage item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "newspaperName": { "type": "string" },
+        "publishedDate": { "type": "string" },
+        "edition": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "summary": { "type": "string" },
+        "category": { "type": "string" },
+        "isPublished": { "type": "boolean" },
+        "displayOrder": { "type": "number" }
+      }
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Regular organizational blog article",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "publishedDate": { "type": "string" },
+        "category": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "content": { "type": "string" },
+        "readTime": { "type": "string" },
+        "isPublished": { "type": "boolean" }
+      }
+    },
+    "FocusArea": {
+      "title": "FocusArea",
+      "description": "Strategic focus area card and detailed programmatic interventions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "icon": { "type": "string" },
+        "keyInitiatives": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "impactHighlights": { "type": "string" },
+        "fullContent": { "type": "string" }
+      }
+    },
+    "WebsiteContent": {
+      "title": "WebsiteContent",
+      "description": "Entire website dynamic content payload synchronized with Firebase Firestore",
+      "type": "object",
+      "properties": {
+        "contentId": { "type": "string" },
+        "settings": { "$ref": "WebsiteSettings" },
+        "hero": { "$ref": "HeroSection" },
+        "founder": { "$ref": "LeadershipProfile" },
+        "secretary": { "$ref": "LeadershipProfile" },
+        "impactMetrics": {
+          "type": "array",
+          "items": { "$ref": "ImpactMetric" }
+        },
+        "partners": {
+          "type": "array",
+          "items": { "$ref": "PartnerLogo" }
+        },
+        "auditReports": {
+          "type": "array",
+          "items": { "$ref": "AuditReport" }
+        },
+        "pressClippings": {
+          "type": "array",
+          "items": { "$ref": "PressClipping" }
+        },
+        "blogPosts": {
+          "type": "array",
+          "items": { "$ref": "BlogPost" }
+        },
+        "focusAreas": {
+          "type": "array",
+          "items": { "$ref": "FocusArea" }
+        },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["contentId"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Citizen, partner or CSR inquiry submitted via contact form",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "organization": { "type": "string" },
+        "areaOfInterest": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string" },
+        "submittedAt": { "type": "string" }
+      },
+      "required": ["fullName", "email", "message"]
+    },
+    "Donation": {
+      "title": "Donation",
+      "description": "Donation pledge and 80G tax receipt request record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "donorName": { "type": "string" },
+        "donorEmail": { "type": "string" },
+        "donorPhone": { "type": "string" },
+        "panNumber": { "type": "string" },
+        "amount": { "type": "number" },
+        "campaignId": { "type": "string" },
+        "campaignTitle": { "type": "string" },
+        "paymentStatus": { "type": "string" },
+        "paymentReference": { "type": "string" },
+        "isAnonymous": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["donorName", "amount", "campaignId"]
+    }
+  },
+  "firestore": {
+    "/content/{contentId}": {
+      "schema": "WebsiteContent",
+      "description": "Public content configuration document for the website"
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": "Enquiry",
+      "description": "Collection of partnership and contact messages"
+    },
+    "/donations/{donationId}": {
+      "schema": "Donation",
+      "description": "Collection of donation records and pledges"
+    }
+  }
+}
